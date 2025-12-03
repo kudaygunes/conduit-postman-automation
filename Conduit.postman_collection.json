@@ -1,0 +1,464 @@
+{
+	"info": {
+		"_postman_id": "24176bba-738c-4c4e-8539-1ff101dbedf7",
+		"name": "Conduit",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29825143"
+	},
+	"item": [
+		{
+			"name": "token'i alır",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"pm.environment.set(\"token\", \"Token \" + jsonData.user.token);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json, text/plain, */*"
+					},
+					{
+						"key": "accept-language",
+						"value": "tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					},
+					{
+						"key": "origin",
+						"value": "https://conduit.bondaracademy.com"
+					},
+					{
+						"key": "priority",
+						"value": "u=1, i"
+					},
+					{
+						"key": "referer",
+						"value": "https://conduit.bondaracademy.com/"
+					},
+					{
+						"key": "sec-ch-ua",
+						"value": "\"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\""
+					},
+					{
+						"key": "sec-ch-ua-mobile",
+						"value": "?0"
+					},
+					{
+						"key": "sec-ch-ua-platform",
+						"value": "\"Windows\""
+					},
+					{
+						"key": "sec-fetch-dest",
+						"value": "empty"
+					},
+					{
+						"key": "sec-fetch-mode",
+						"value": "cors"
+					},
+					{
+						"key": "sec-fetch-site",
+						"value": "same-site"
+					},
+					{
+						"key": "user-agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"user\": {\r\n        \"email\": \"sertmulayim@protonmail.com\",\r\n        \"password\": \"Mulayim123\"\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://conduit-api.bondaracademy.com/api/users/login",
+					"protocol": "https",
+					"host": [
+						"conduit-api",
+						"bondaracademy",
+						"com"
+					],
+					"path": [
+						"api",
+						"users",
+						"login"
+					]
+				},
+				"description": "Generated from cURL: curl 'https://conduit-api.bondaracademy.com/api/users/login' \\\r\n  -H 'accept: application/json, text/plain, */*' \\\r\n  -H 'accept-language: tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7' \\\r\n  -H 'content-type: application/json' \\\r\n  -H 'origin: https://conduit.bondaracademy.com' \\\r\n  -H 'priority: u=1, i' \\\r\n  -H 'referer: https://conduit.bondaracademy.com/' \\\r\n  -H 'sec-ch-ua: \"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\"' \\\r\n  -H 'sec-ch-ua-mobile: ?0' \\\r\n  -H 'sec-ch-ua-platform: \"Windows\"' \\\r\n  -H 'sec-fetch-dest: empty' \\\r\n  -H 'sec-fetch-mode: cors' \\\r\n  -H 'sec-fetch-site: same-site' \\\r\n  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0' \\\r\n  --data-raw '{\"user\":{\"email\":\"sertmulayim@protonmail.com\",\"password\":\"Mulayim123\"}}'"
+			},
+			"response": []
+		},
+		{
+			"name": "article üretir",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"pm.environment.set(\"slug\", jsonData.article.slug);\r",
+							"\r",
+							"pm.test(\"Slug title ve dinamik rakam içeriyor\", function() {\r",
+							"    const slug = jsonData.article.slug;\r",
+							"    const title = jsonData.article.title;\r",
+							"    \r",
+							"    // Title'ı slug formatına çevir (boşlukları tire ile değiştir)\r",
+							"    const expectedTitlePart = title.replace(/\\s+/g, '-');\r",
+							"    \r",
+							"    // Slug'ın beklenen title ile başladığını kontrol et\r",
+							"    pm.expect(slug).to.include(expectedTitlePart);\r",
+							"    \r",
+							"    // Slug'ın sonunda rakam olduğunu kontrol et (regex ile)\r",
+							"    const slugPattern = new RegExp(`^${expectedTitlePart}-\\\\d+$`);\r",
+							"    pm.expect(slug).to.match(slugPattern);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Title değeri doğru\", function() {\r",
+							"    pm.expect(jsonData.article.title).to.eql(\"Warhammer 40000\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Description değeri doğru\", function() {\r",
+							"    pm.expect(jsonData.article.description).to.eql(\"İmparatorla alakalı\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Body değeri doğru\", function() {\r",
+							"    pm.expect(jsonData.article.body).to.eql(\"İmparator korur\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"TagList değeri doğru\", function() {\r",
+							"    pm.expect(jsonData.article.tagList).to.be.an('array');\r",
+							"    pm.expect(jsonData.article.tagList[0]).to.eql(\"warhammer40000, imparator\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"CreatedAt tarih formatı doğru\", function() {\r",
+							"    const createdAt = jsonData.article.createdAt;\r",
+							"    \r",
+							"    // ISO 8601 tarih formatını kontrol et\r",
+							"    const isoDatePattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/;\r",
+							"    pm.expect(createdAt).to.match(isoDatePattern);\r",
+							"    \r",
+							"    // Geçerli bir tarih olduğunu kontrol et\r",
+							"    pm.expect(new Date(createdAt).toString()).to.not.eql('Invalid Date');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"UpdatedAt tarih formatı doğru\", function() {\r",
+							"    const updatedAt = jsonData.article.updatedAt;\r",
+							"    \r",
+							"    // ISO 8601 tarih formatını kontrol et\r",
+							"    const isoDatePattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/;\r",
+							"    pm.expect(updatedAt).to.match(isoDatePattern);\r",
+							"    \r",
+							"    // Geçerli bir tarih olduğunu kontrol et\r",
+							"    pm.expect(new Date(updatedAt).toString()).to.not.eql('Invalid Date');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Favorited değeri false\", function() {\r",
+							"    pm.expect(jsonData.article.favorited).to.be.false;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"FavoritesCount değeri 0\", function() {\r",
+							"    pm.expect(jsonData.article.favoritesCount).to.eql(0);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Author username MulayimSert\", function() {\r",
+							"    pm.expect(jsonData.article.author.username).to.eql(\"MulayimSert\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json, text/plain, */*"
+					},
+					{
+						"key": "accept-language",
+						"value": "tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7"
+					},
+					{
+						"key": "authorization",
+						"value": "{{token}}"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					},
+					{
+						"key": "origin",
+						"value": "https://conduit.bondaracademy.com"
+					},
+					{
+						"key": "priority",
+						"value": "u=1, i"
+					},
+					{
+						"key": "referer",
+						"value": "https://conduit.bondaracademy.com/"
+					},
+					{
+						"key": "sec-ch-ua",
+						"value": "\"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\""
+					},
+					{
+						"key": "sec-ch-ua-mobile",
+						"value": "?0"
+					},
+					{
+						"key": "sec-ch-ua-platform",
+						"value": "\"Windows\""
+					},
+					{
+						"key": "sec-fetch-dest",
+						"value": "empty"
+					},
+					{
+						"key": "sec-fetch-mode",
+						"value": "cors"
+					},
+					{
+						"key": "sec-fetch-site",
+						"value": "same-site"
+					},
+					{
+						"key": "user-agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"article\": {\r\n        \"title\": \"Warhammer 40000\",\r\n        \"description\": \"İmparatorla alakalı\",\r\n        \"body\": \"İmparator korur\",\r\n        \"tagList\": [\r\n            \"warhammer40000, imparator\"\r\n        ]\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://conduit-api.bondaracademy.com/api/articles/",
+					"protocol": "https",
+					"host": [
+						"conduit-api",
+						"bondaracademy",
+						"com"
+					],
+					"path": [
+						"api",
+						"articles",
+						""
+					]
+				},
+				"description": "Generated from cURL: curl 'https://conduit-api.bondaracademy.com/api/articles/' \\\r\n  -H 'accept: application/json, text/plain, */*' \\\r\n  -H 'accept-language: tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7' \\\r\n  -H 'authorization: Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjozODQ3Mn0sImlhdCI6MTc2NDY4MjkzNCwiZXhwIjoxNzY5ODY2OTM0fQ.6NuxaIlues7qGbFL9w3U1k9ztPhYj4CSzaiho2xky6g' \\\r\n  -H 'content-type: application/json' \\\r\n  -H 'origin: https://conduit.bondaracademy.com' \\\r\n  -H 'priority: u=1, i' \\\r\n  -H 'referer: https://conduit.bondaracademy.com/' \\\r\n  -H 'sec-ch-ua: \"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\"' \\\r\n  -H 'sec-ch-ua-mobile: ?0' \\\r\n  -H 'sec-ch-ua-platform: \"Windows\"' \\\r\n  -H 'sec-fetch-dest: empty' \\\r\n  -H 'sec-fetch-mode: cors' \\\r\n  -H 'sec-fetch-site: same-site' \\\r\n  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0' \\\r\n  --data-raw '{\"article\":{\"title\":\"Warhammer 40000\",\"description\":\"İmparatorla alakalı\",\"body\":\"İmparator korur\",\"tagList\":[\"warhammer40000, imparator\"]}}'"
+			},
+			"response": []
+		},
+		{
+			"name": "üretilen article'ı siler",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json, text/plain, */*"
+					},
+					{
+						"key": "accept-language",
+						"value": "tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7"
+					},
+					{
+						"key": "authorization",
+						"value": "{{token}}"
+					},
+					{
+						"key": "origin",
+						"value": "https://conduit.bondaracademy.com"
+					},
+					{
+						"key": "priority",
+						"value": "u=1, i"
+					},
+					{
+						"key": "referer",
+						"value": "https://conduit.bondaracademy.com/"
+					},
+					{
+						"key": "sec-ch-ua",
+						"value": "\"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\""
+					},
+					{
+						"key": "sec-ch-ua-mobile",
+						"value": "?0"
+					},
+					{
+						"key": "sec-ch-ua-platform",
+						"value": "\"Windows\""
+					},
+					{
+						"key": "sec-fetch-dest",
+						"value": "empty"
+					},
+					{
+						"key": "sec-fetch-mode",
+						"value": "cors"
+					},
+					{
+						"key": "sec-fetch-site",
+						"value": "same-site"
+					},
+					{
+						"key": "user-agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0"
+					}
+				],
+				"url": {
+					"raw": "https://conduit-api.bondaracademy.com/api/articles/Warhammer-40000-38472",
+					"protocol": "https",
+					"host": [
+						"conduit-api",
+						"bondaracademy",
+						"com"
+					],
+					"path": [
+						"api",
+						"articles",
+						"Warhammer-40000-38472"
+					]
+				},
+				"description": "Generated from cURL: curl 'https://conduit-api.bondaracademy.com/api/articles/Warhammer-40000-38472' \\\r\n  -X 'DELETE' \\\r\n  -H 'accept: application/json, text/plain, */*' \\\r\n  -H 'accept-language: tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7' \\\r\n  -H 'authorization: Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjozODQ3Mn0sImlhdCI6MTc2NDc1Njk2MCwiZXhwIjoxNzY5OTQwOTYwfQ.DSrB7Y3a1a6lKPgaGmk1fjfwc829iUtrGCi6a8BhKx0' \\\r\n  -H 'origin: https://conduit.bondaracademy.com' \\\r\n  -H 'priority: u=1, i' \\\r\n  -H 'referer: https://conduit.bondaracademy.com/' \\\r\n  -H 'sec-ch-ua: \"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\"' \\\r\n  -H 'sec-ch-ua-mobile: ?0' \\\r\n  -H 'sec-ch-ua-platform: \"Windows\"' \\\r\n  -H 'sec-fetch-dest: empty' \\\r\n  -H 'sec-fetch-mode: cors' \\\r\n  -H 'sec-fetch-site: same-site' \\\r\n  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0'"
+			},
+			"response": []
+		},
+		{
+			"name": "tag'leri çeker",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://conduit-api.bondaracademy.com/api/tags",
+					"protocol": "https",
+					"host": [
+						"conduit-api",
+						"bondaracademy",
+						"com"
+					],
+					"path": [
+						"api",
+						"tags"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "silinen article'ı kontrol eder",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json, text/plain, */*"
+					},
+					{
+						"key": "accept-language",
+						"value": "tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7"
+					},
+					{
+						"key": "authorization",
+						"value": "{{token}}"
+					},
+					{
+						"key": "if-none-match",
+						"value": "W/\"3ff1-HPf4wynTG+RV1RDClpUwH+HjAsA\""
+					},
+					{
+						"key": "origin",
+						"value": "https://conduit.bondaracademy.com"
+					},
+					{
+						"key": "priority",
+						"value": "u=1, i"
+					},
+					{
+						"key": "referer",
+						"value": "https://conduit.bondaracademy.com/"
+					},
+					{
+						"key": "sec-ch-ua",
+						"value": "\"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\""
+					},
+					{
+						"key": "sec-ch-ua-mobile",
+						"value": "?0"
+					},
+					{
+						"key": "sec-ch-ua-platform",
+						"value": "\"Windows\""
+					},
+					{
+						"key": "sec-fetch-dest",
+						"value": "empty"
+					},
+					{
+						"key": "sec-fetch-mode",
+						"value": "cors"
+					},
+					{
+						"key": "sec-fetch-site",
+						"value": "same-site"
+					},
+					{
+						"key": "user-agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0"
+					}
+				],
+				"url": {
+					"raw": "https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0",
+					"protocol": "https",
+					"host": [
+						"conduit-api",
+						"bondaracademy",
+						"com"
+					],
+					"path": [
+						"api",
+						"articles"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "10"
+						},
+						{
+							"key": "offset",
+							"value": "0"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl 'https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0' \\\r\n  -H 'accept: application/json, text/plain, */*' \\\r\n  -H 'accept-language: tr,en-GB;q=0.9,en-US;q=0.8,en;q=0.7' \\\r\n  -H 'authorization: Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjozODQ3Mn0sImlhdCI6MTc2NDc2MDg5MiwiZXhwIjoxNzY5OTQ0ODkyfQ.qZ9b_xwIzMyyhvsBheyEWfaulwGMrkpYafhQ_5FlQ2A' \\\r\n  -H 'if-none-match: W/\"3ff1-HPf4wynTG+RV1RDClpUwH+HjAsA\"' \\\r\n  -H 'origin: https://conduit.bondaracademy.com' \\\r\n  -H 'priority: u=1, i' \\\r\n  -H 'referer: https://conduit.bondaracademy.com/' \\\r\n  -H 'sec-ch-ua: \"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Opera\";v=\"124\"' \\\r\n  -H 'sec-ch-ua-mobile: ?0' \\\r\n  -H 'sec-ch-ua-platform: \"Windows\"' \\\r\n  -H 'sec-fetch-dest: empty' \\\r\n  -H 'sec-fetch-mode: cors' \\\r\n  -H 'sec-fetch-site: same-site' \\\r\n  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/124.0.0.0'"
+			},
+			"response": []
+		}
+	]
+}
